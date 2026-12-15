@@ -1,0 +1,1617 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>BCS702 Parallel Computing — VTU Lecturer Notes by Dr. Lokesh M R</title>
+
+<meta name="description" content="Free exam-preparation series for VTU BCS702 Parallel Computing: five module-wise exam preparation notes PDFs with a notes video for each module, two previous question papers (Dec 25–Jan 26 and June 26–July 26) with written answers and 10 answers solved on video, plus the syllabus and text book — all free." />
+<link rel="canonical" href="https://bcs702-parallel-computing.onrender.com/" />
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://bcs702-parallel-computing.onrender.com/" />
+<meta property="og:title" content="BCS702 Parallel Computing — VTU Lecturer Notes by Dr. Lokesh M R" />
+<meta property="og:description" content="5 module notes PDFs + 5 notes videos + 2 previous papers (10 answers on video). Syllabus and text book free on Drive." />
+<meta property="og:image" content="./dr_lokesh_professor_new.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="BCS702 Parallel Computing — VTU Lecturer Notes by Dr. Lokesh M R" />
+<meta name="twitter:description" content="Exam-prep series for VTU BCS702: 5 module notes videos · 2 papers · 10 solved answers · 11 free PDFs." />
+<meta name="theme-color" content="#0e2a3f" />
+<link rel="icon" href="./logo.svg" type="image/svg+xml" />
+<link rel="icon" href="./logo.png" type="image/png" />
+<link rel="apple-touch-icon" href="./logo.png" />
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Course",
+  "name": "Parallel Computing (BCS702) — VTU Scheme 2022",
+  "courseCode": "BCS702",
+  "description": "Free exam-preparation series for VTU BCS702 Parallel Computing: module-wise exam preparation notes PDFs and a notes video for each module, two previous question papers (Dec 25–Jan 26 and June 26–July 26) with written answers and solved answer videos, plus the free syllabus and text book.",
+  "inLanguage": "en",
+  "educationalLevel": "Undergraduate",
+  "teaches": [
+    "Parallel Computing — full VTU BCS702 syllabus",
+    "Module-wise exam preparation notes (Module 1 to Module 5)",
+    "Solved previous university question papers (Dec 25–Jan 26, June 26–July 26)"
+  ],
+  "isAccessibleForFree": true,
+  "provider": {
+    "@type": "Person",
+    "name": "Dr. Lokesh M R",
+    "jobTitle": "Academician and researcher",
+    "image": "./dr_lokesh_professor_new.png",
+    "url": "https://www.youtube.com/@Dr.LokeshMR",
+    "sameAs": [
+      "https://scholar.google.co.in/citations?user=CCfMxaMAAAAJ",
+      "https://www.scopus.com/authid/detail.uri?authorId=57687382800",
+      "https://orcid.org/0000-0003-0025-7941",
+      "https://vidwan.inflibnet.ac.in/profile/344450",
+      "https://www.youtube.com/@Dr.LokeshMR",
+      "https://www.instagram.com/lokeshmrmysore/",
+      "https://www.linkedin.com/in/lokesh-m-r-b6880b169/",
+      "https://github.com/lokeshmr23"
+    ]
+  },
+  "hasCourseInstance": {
+    "@type": "CourseInstance",
+    "courseMode": "online",
+    "courseWorkload": "PT0H",
+    "instructor": { "@type": "Person", "name": "Dr. Lokesh M R" }
+  },
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "INR" }
+}
+</script>
+
+<style>
+/* ============================================================
+   1. DESIGN TOKENS  — EDIT: colours here
+   ============================================================ */
+:root{
+  --bg:#f6f9fc;
+  --bg-soft:#e9f1f7;
+  --surface:#ffffff;
+  --surface-2:#fbfdff;
+  --ink:#0c1c2c;
+  --ink-soft:#2f4459;
+  --muted:#5a7089;
+  --line:#dbe6ef;
+  --navy:#0f2c47;
+  --navy-deep:#081826;
+  --teal:#0e9089;
+  --teal-strong:#0a6f6a;
+  --teal-soft:rgba(14,144,137,.12);
+  --red:#c62828;
+  --gold:#b3842f;
+  --shadow-sm:0 1px 2px rgba(12,28,44,.05), 0 4px 12px rgba(12,28,44,.05);
+  --shadow-md:0 2px 4px rgba(12,28,44,.05), 0 14px 32px rgba(12,28,44,.09);
+  --shadow-lg:0 24px 60px rgba(8,24,38,.22);
+  --radius:16px;
+  --radius-lg:22px;
+  --radius-pill:999px;
+  --maxw:1160px;
+  --nav-h:64px;
+  --serif:"Merriweather",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+}
+html[data-theme="dark"]{
+  --bg:#07131d;
+  --bg-soft:#0b1c29;
+  --surface:#0e2130;
+  --surface-2:#122838;
+  --ink:#eaf2f8;
+  --ink-soft:#c6d6e3;
+  --muted:#96adbf;
+  --line:#1d3446;
+  --navy:#eaf2f8;
+  --navy-deep:#040c14;
+  --teal:#3ec9be;
+  --teal-strong:#63dcd1;
+  --teal-soft:rgba(62,201,190,.14);
+  --red:#ff6b5e;
+  --shadow-sm:0 1px 2px rgba(0,0,0,.4), 0 6px 16px rgba(0,0,0,.28);
+  --shadow-md:0 2px 6px rgba(0,0,0,.4), 0 16px 36px rgba(0,0,0,.34);
+  --shadow-lg:0 24px 60px rgba(0,0,0,.55);
+}
+
+/* ============================================================
+   2. BASE
+   ============================================================ */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  font-family:var(--sans);
+  font-size:16px;
+  line-height:1.65;
+  color:var(--ink-soft);
+  background:var(--bg);
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+  padding-bottom:0;
+  transition:background-color .35s ease,color .35s ease;
+}
+h1,h2,h3,h4{font-family:var(--serif);color:var(--ink);line-height:1.2;margin:0 0 .5em;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,5.4vw,3.4rem);font-weight:900}
+h2{font-size:clamp(1.45rem,3.6vw,2.15rem);font-weight:700}
+h3{font-size:1.05rem;font-weight:700}
+p{margin:0 0 1rem}
+a{color:var(--teal-strong);text-decoration:none}
+a:hover{text-decoration:underline}
+img{max-width:100%;display:block}
+ul,ol{margin:0 0 1rem;padding-left:1.15rem}
+li{margin-bottom:.4rem}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+svg{flex:none}
+.wrap{width:100%;max-width:var(--maxw);margin-inline:auto;padding-inline:clamp(16px,4vw,26px)}
+.skip{position:absolute;left:-9999px;top:0;background:var(--teal);color:#fff;padding:.7rem 1rem;z-index:300;border-radius:0 0 10px 0}
+.skip:focus{left:0}
+.muted{color:var(--muted)}
+.small{font-size:.86rem}
+[hidden]{display:none !important}
+.ph{color:var(--gold);font-weight:600;background:color-mix(in srgb,var(--gold) 13%, transparent);border-radius:4px;padding:0 .15em;font-style:normal}
+
+/* ============================================================
+   3. HEADER
+   ============================================================ */
+.site-header{
+  position:sticky;top:0;z-index:100;
+  background:color-mix(in srgb, var(--surface) 90%, transparent);
+  -webkit-backdrop-filter:saturate(180%) blur(14px);
+  backdrop-filter:saturate(180%) blur(14px);
+  border-bottom:1px solid var(--line);
+  transition:box-shadow .25s ease,background-color .35s ease;
+}
+.site-header.scrolled{box-shadow:var(--shadow-sm)}
+.nav{display:flex;align-items:center;gap:10px;min-height:var(--nav-h)}
+.brand{display:flex;align-items:center;gap:9px;margin-right:auto;min-width:0;text-decoration:none}
+.brand:hover{text-decoration:none}
+.brand-mark{
+  width:36px;height:36px;border-radius:11px;flex:none;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68 55%,var(--teal));
+  color:#fff;box-shadow:0 4px 12px rgba(8,24,38,.24);
+}
+.brand-mark svg{width:19px;height:19px}
+.brand-text{display:flex;flex-direction:column;line-height:1.12;min-width:0}
+.brand-name{font-family:var(--serif);font-weight:900;font-size:.95rem;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:min(46vw,320px)}
+.brand-sub{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav-list{display:none;align-items:center;gap:2px;list-style:none;margin:0;padding:0}
+.nav-list li{margin:0}
+.nav-list a{display:block;padding:.45rem .58rem;border-radius:8px;font-size:.83rem;font-weight:500;color:var(--ink-soft);text-decoration:none;transition:all .18s ease}
+.nav-list a:hover{color:var(--teal-strong);background:var(--teal-soft);text-decoration:none}
+.nav-list a.active{color:var(--teal-strong);background:var(--teal-soft);font-weight:700}
+.nav-actions{display:flex;align-items:center;gap:6px}
+.icon-btn{
+  appearance:none;border:1px solid var(--line);background:var(--surface);width:38px;height:38px;
+  border-radius:11px;display:grid;place-items:center;cursor:pointer;color:var(--ink-soft);
+  transition:all .18s ease;padding:0;
+}
+.icon-btn:hover{color:var(--teal-strong);border-color:var(--teal);background:var(--teal-soft)}
+.icon-btn svg{width:18px;height:18px}
+html[data-theme="dark"] .sun-icon{display:block}
+html[data-theme="light"] .sun-icon{display:none}
+html[data-theme="dark"] .moon-icon{display:none}
+@media(min-width:1010px){
+  .nav-list{display:flex}
+  .menu-btn{display:none}
+  .mobile-nav{display:none !important}
+}
+/* narrow screens: keep the header to brand + theme + menu only */
+.bn-short{display:none}
+@media(max-width:620px){
+  .brand-sub{display:none}
+  .brand-mark{width:32px;height:32px;border-radius:9px}
+  .brand-name{max-width:52vw;font-size:.92rem}
+  .yt-btn{display:none}
+}
+@media(max-width:400px){
+  .bn-long{display:none}
+  .bn-short{display:inline}
+  .brand-name{max-width:none}
+}
+.mobile-nav{border-top:1px solid var(--line);background:var(--surface)}
+.mobile-nav ul{list-style:none;margin:0;padding:8px 0 14px;display:grid;gap:1px}
+.mobile-nav a{display:block;padding:.6rem .3rem;border-radius:8px;font-size:.93rem;color:var(--ink-soft);font-weight:500}
+.mobile-nav a:hover{background:var(--teal-soft);color:var(--teal-strong);text-decoration:none}
+
+/* ============================================================
+   4. BUTTONS / BADGES
+   ============================================================ */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  padding:.72rem 1.1rem;border-radius:12px;border:1px solid transparent;
+  font-family:var(--sans);font-size:.9rem;font-weight:700;line-height:1.2;
+  text-decoration:none;cursor:pointer;
+  transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease,color .18s ease,border-color .18s ease;
+}
+.btn:hover{text-decoration:none;transform:translateY(-2px)}
+.btn svg{width:16px;height:16px}
+.btn-lg{padding:.9rem 1.35rem;font-size:.97rem;border-radius:13px}
+.btn-sm{padding:.5rem .8rem;font-size:.82rem;border-radius:9px}
+.btn-primary{background:linear-gradient(135deg,var(--teal-strong),var(--teal));color:#fff;box-shadow:0 10px 24px rgba(14,144,137,.32)}
+.btn-primary:hover{color:#fff;box-shadow:0 14px 30px rgba(14,144,137,.4)}
+.btn-yt{background:linear-gradient(135deg,#d32f2f,#b71c1c);color:#fff;box-shadow:0 10px 24px rgba(198,40,40,.32)}
+.btn-yt:hover{color:#fff;box-shadow:0 14px 30px rgba(198,40,40,.4)}
+.btn-navy{background:linear-gradient(135deg,var(--navy-deep),#1d4a68);color:#fff;box-shadow:0 10px 24px rgba(8,24,38,.26)}
+.btn-navy:hover{color:#fff}
+html[data-theme="dark"] .btn-navy{background:linear-gradient(135deg,#17364d,#245873);color:#eaf5fb}
+.btn-ghost{background:var(--surface);color:var(--ink);border-color:var(--line);box-shadow:var(--shadow-sm)}
+.btn-ghost:hover{border-color:var(--teal);color:var(--teal-strong)}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 1.1rem;padding:0;list-style:none}
+.badges li{margin:0}
+.badge{
+  display:inline-flex;align-items:center;gap:6px;padding:.32rem .68rem;border-radius:var(--radius-pill);
+  font-size:.75rem;font-weight:700;color:var(--ink);
+  background:var(--surface);border:1px solid var(--line);box-shadow:var(--shadow-sm);
+}
+.badge svg{width:13px;height:13px;color:var(--teal-strong)}
+.badge.accent{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 32%, transparent);color:var(--teal-strong)}
+.badge.free{background:linear-gradient(135deg,var(--teal-strong),var(--teal));color:#fff;border-color:transparent}
+</style>
+<style>
+/* ============================================================
+   5. HERO (promo)
+   ============================================================ */
+.hero{
+  position:relative;overflow:hidden;color:#e8f2f9;
+  background:
+    radial-gradient(900px 460px at 82% -8%, rgba(20,175,165,.30), transparent 68%),
+    radial-gradient(700px 420px at 6% 10%, rgba(37,99,140,.34), transparent 70%),
+    linear-gradient(160deg,#081826 0%,#0d2740 52%,#0a3c3c 100%);
+  padding:clamp(26px,4.5vw,50px) 0 clamp(32px,5vw,58px);
+}
+.hero::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+  background-image:linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px);
+  background-size:46px 46px;
+  -webkit-mask-image:radial-gradient(70% 60% at 50% 30%, #000, transparent 78%);
+  mask-image:radial-gradient(70% 60% at 50% 30%, #000, transparent 78%);
+}
+.hero .wrap{position:relative;z-index:1}
+.hero-grid{display:grid;gap:clamp(22px,3.4vw,42px);align-items:center}
+@media(min-width:920px){
+  .hero-grid{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(26px,3.6vw,50px)}
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;margin-bottom:1rem;
+  font-size:.72rem;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+  color:#7fe6dc;background:rgba(20,175,165,.16);
+  border:1px solid rgba(127,230,220,.34);padding:.4rem .8rem;border-radius:var(--radius-pill);
+}
+.hero-eyebrow .live{width:7px;height:7px;border-radius:50%;background:#4fe3d4;box-shadow:0 0 0 3px rgba(79,227,212,.22);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
+.hero h1{color:#fff;margin-bottom:.55rem;font-size:clamp(1.75rem,4.4vw,2.85rem);letter-spacing:-.02em;line-height:1.15}
+.hero h1 .hl{
+  background:linear-gradient(105deg,#6ff0e3,#3ec9be 60%,#8fd7ff);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  display:inline-block;
+}
+.hero-sub{
+  font-size:clamp(1rem,2.5vw,1.16rem);color:#c3dae8;max-width:56ch;margin:0 0 .85rem;line-height:1.6;
+}
+.hero-sub strong{color:#fff}
+.hero-facts{display:flex;flex-wrap:wrap;gap:7px 9px;margin:0 0 1.35rem;padding:0;list-style:none}
+.hero-facts li{margin:0}
+.hero-facts span{
+  display:inline-flex;align-items:center;gap:6px;padding:.32rem .7rem;border-radius:var(--radius-pill);
+  font-size:.76rem;font-weight:700;color:#dcecf5;
+  background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.18);
+}
+.hero-facts svg{width:13px;height:13px;color:#6ff0e3}
+.btn-row{display:flex;flex-wrap:wrap;gap:10px}
+.hero .btn-ghost{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.28);color:#eaf5fb;box-shadow:none}
+.hero .btn-ghost:hover{background:rgba(255,255,255,.16);color:#fff;border-color:rgba(255,255,255,.45)}
+@media(max-width:620px){
+  .hero{padding-top:clamp(18px,4vw,30px)}
+  .hero .btn-row{gap:8px}
+  .hero .btn-lg{padding:.72rem .7rem;font-size:.86rem;border-radius:11px;text-align:center}
+  .hero .btn-row .btn-yt{flex:1 1 100%}
+  .hero .btn-row .btn-primary,.hero .btn-row .btn-ghost{flex:1 1 44%;min-width:0}
+  .hero-eyebrow{margin-bottom:.75rem}
+  .hero-facts{margin-bottom:1.1rem}
+}
+.hero-cta-note{font-size:.78rem;color:#9dbbcd;margin:.85rem 0 0;display:flex;align-items:center;gap:6px}
+.hero-cta-note svg{width:13px;height:13px;color:#6ff0e3}
+
+/* hero player */
+.hero-player{position:relative}
+.player-frame{
+  position:relative;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;
+  background:#040d14;border:1px solid rgba(255,255,255,.16);
+  box-shadow:0 26px 60px rgba(0,0,0,.5), 0 0 0 6px rgba(255,255,255,.045);
+}
+.player-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.player-facade{
+  position:absolute;inset:0;width:100%;border:0;padding:1rem;cursor:pointer;color:#fff;
+  display:grid;place-items:center;text-align:center;
+  background:
+    radial-gradient(95% 95% at 50% 42%, rgba(17,48,72,.55), rgba(4,13,20,.95)),
+    repeating-linear-gradient(48deg, rgba(255,255,255,.035) 0 12px, transparent 12px 24px);
+}
+.play-big{
+  width:76px;height:76px;border-radius:50%;display:grid;place-items:center;margin:0 auto .7rem;
+  background:linear-gradient(135deg,#e53935,#b71c1c);
+  box-shadow:0 16px 38px rgba(198,40,40,.5);
+  transition:transform .22s ease,box-shadow .22s ease;
+}
+.play-big svg{width:30px;height:30px;margin-left:3px}
+.player-facade:hover .play-big{transform:scale(1.09);box-shadow:0 20px 46px rgba(198,40,40,.62)}
+.pf-title{display:block;font-family:var(--serif);font-weight:700;font-size:clamp(.95rem,2.6vw,1.1rem);color:#fff}
+.pf-sub{display:block;font-size:.76rem;color:#a9c4d4;margin-top:.28rem}
+.player-caption{
+  display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;justify-content:space-between;
+  margin-top:11px;font-size:.78rem;color:#9dbbcd;
+}
+.player-caption strong{color:#e8f2f9}
+.hero-portrait{
+  position:absolute;right:-6px;bottom:-2px;width:96px;height:auto;z-index:2;
+  filter:drop-shadow(0 10px 20px rgba(0,0,0,.45));
+}
+
+/* quick module chips in hero */
+.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.hero-chips a{
+  display:inline-flex;align-items:center;gap:6px;padding:.34rem .62rem;border-radius:9px;
+  font-size:.75rem;font-weight:700;color:#dcecf5;text-decoration:none;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);
+  transition:all .18s ease;
+}
+.hero-chips a:hover{background:rgba(111,240,227,.18);border-color:rgba(111,240,227,.45);color:#fff;text-decoration:none}
+.hero-chips b{color:#6ff0e3;font-weight:800}
+
+/* ============================================================
+   6. SECTION SHELL
+   ============================================================ */
+section{padding:clamp(40px,5.5vw,70px) 0;scroll-margin-top:calc(var(--nav-h) + 8px)}
+.section-head{max-width:72ch;margin-bottom:clamp(20px,3vw,30px)}
+.section-head .kicker{
+  font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;
+  color:var(--teal-strong);margin:0 0 .45rem;display:block;
+}
+.section-head h2{margin-bottom:.4rem}
+.section-head p{color:var(--muted);font-size:.95rem;margin:0}
+.panel{
+  min-width:0;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius-lg);padding:clamp(1rem,2.6vw,1.5rem);box-shadow:var(--shadow-sm);
+}
+.grid{display:grid;gap:13px;min-width:0}
+.grid > *{min-width:0}
+.grid-2{grid-template-columns:1fr}
+.grid-3{grid-template-columns:1fr}
+@media(min-width:620px){.grid-2,.grid-3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* value cards */
+.value-card{
+  display:flex;flex-direction:column;gap:.5rem;height:100%;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  padding:1.05rem 1.1rem;box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.value-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--teal) 45%, var(--line))}
+.value-card .vc-icon{
+  width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:linear-gradient(145deg,var(--teal-soft),color-mix(in srgb,var(--teal) 18%, transparent));
+  color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 26%, transparent);
+}
+.value-card .vc-icon svg{width:19px;height:19px}
+.value-card h3{margin:0;font-size:.99rem}
+.value-card p{margin:0;font-size:.855rem;color:var(--muted);line-height:1.55}
+
+/* ============================================================
+   7. LECTURE SERIES
+   ============================================================ */
+.course-card{
+  display:grid;gap:1rem;padding:clamp(.9rem,2.4vw,1.35rem);
+  background:linear-gradient(135deg,var(--surface),var(--surface-2));
+  border:1px solid var(--line);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);
+  margin-bottom:16px;
+}
+.course-facts{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin:0}
+@media(min-width:760px){.course-facts{grid-template-columns:repeat(4,1fr)}}
+.fact{background:var(--surface);padding:.62rem .8rem}
+.fact dt{font-size:.66rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.12rem}
+.fact dd{margin:0;font-size:.88rem;font-weight:700;color:var(--ink);line-height:1.3}
+
+/* big featured player inside series section */
+.player-lg{max-width:620px;margin-inline:auto;width:100%}
+.player-lg .player-frame{border-color:var(--line);box-shadow:var(--shadow-md)}
+.player-lg .player-facade{background:radial-gradient(95% 95% at 50% 42%, rgba(17,48,72,.62), rgba(4,13,20,.95)),repeating-linear-gradient(48deg, rgba(255,255,255,.03) 0 12px, transparent 12px 24px)}
+
+.lecture-toolbar{
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+  padding:.65rem .7rem;border:1px solid var(--line);border-radius:var(--radius);
+  background:var(--surface);box-shadow:var(--shadow-sm);margin-bottom:14px;
+}
+.search-wrap{position:relative;flex:1 1 250px;min-width:0}
+.search-wrap svg{position:absolute;left:.65rem;top:50%;transform:translateY(-50%);width:17px;height:17px;color:var(--muted);pointer-events:none}
+.search-wrap input{padding-left:2.1rem}
+input[type="search"],select,input[type="number"]{
+  font-family:var(--sans);font-size:.88rem;color:var(--ink);width:100%;
+  background:var(--surface-2);border:1px solid var(--line);border-radius:10px;
+  padding:.5rem .6rem;min-height:40px;
+}
+input[type="search"]:focus,select:focus,input[type="number"]:focus{border-color:var(--teal);outline:none;box-shadow:0 0 0 3px var(--teal-soft)}
+.search-wrap input[type="search"]{padding-left:2.1rem}
+.overall-progress{flex:1 1 210px;min-width:170px}
+.op-row{display:flex;justify-content:space-between;gap:8px;font-size:.73rem;font-weight:800;color:var(--muted);margin-bottom:.3rem}
+.bar{display:block;height:8px;border-radius:99px;background:var(--bg-soft);overflow:hidden;border:1px solid var(--line)}
+html[data-theme="dark"] .bar{background:#0a1a26}
+.bar > i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--teal-strong),var(--teal));transition:width .45s ease}
+
+.accordion{display:grid;gap:10px}
+.acc-item{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);overflow:hidden;transition:border-color .2s ease}
+.acc-item[open]{border-color:color-mix(in srgb,var(--teal) 40%, var(--line))}
+.acc-head{
+  display:flex;align-items:center;gap:12px;width:100%;text-align:left;
+  padding:.85rem .95rem;background:transparent;border:0;cursor:pointer;font-family:var(--sans);color:inherit;
+}
+.acc-head:hover{background:var(--teal-soft)}
+.acc-num{
+  width:40px;height:40px;border-radius:12px;flex:none;display:grid;place-items:center;
+  font-family:var(--serif);font-weight:900;font-size:.95rem;color:#fff;
+  background:linear-gradient(145deg,var(--navy-deep),#1d4a68);
+}
+.acc-title{flex:1;min-width:0}
+.acc-title strong{display:block;font-family:var(--serif);font-size:.96rem;color:var(--ink);line-height:1.35}
+.acc-sub{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:.32rem;font-size:.74rem;color:var(--muted)}
+.chip{
+  display:inline-flex;align-items:center;gap:5px;padding:.15rem .48rem;border-radius:6px;
+  font-size:.69rem;font-weight:800;letter-spacing:.02em;
+  background:var(--bg-soft);border:1px solid var(--line);color:var(--ink-soft);
+}
+html[data-theme="dark"] .chip{background:#0c1e2b}
+.chip.co{background:var(--teal-soft);border-color:color-mix(in srgb,var(--teal) 32%, transparent);color:var(--teal-strong)}
+.acc-head .caret{width:18px;height:18px;color:var(--muted);transition:transform .25s ease}
+.acc-item[open] .caret{transform:rotate(180deg)}
+.acc-body{padding:0 .95rem .95rem}
+.acc-progress{display:flex;align-items:center;gap:10px;margin:.1rem 0 .8rem;font-size:.75rem;font-weight:800;color:var(--muted)}
+.acc-progress .bar{flex:1}
+
+.lec-list{display:grid;gap:8px;list-style:none;padding:0;margin:0}
+@media(min-width:760px){.lec-list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lec-card{
+  display:flex;flex-direction:column;min-width:0;position:relative;
+  border:1px solid var(--line);border-radius:12px;background:var(--surface-2);
+  transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease,background-color .18s ease;
+}
+.lec-card:hover{border-color:color-mix(in srgb,var(--teal) 48%, var(--line));box-shadow:var(--shadow-sm);transform:translateY(-2px);background:var(--surface)}
+.lec-card.disabled{opacity:.92}
+.lec-card.disabled:hover{transform:none;box-shadow:none;border-color:var(--line);background:var(--surface-2)}
+.lec-link{display:grid;grid-template-columns:auto 1fr;gap:.65rem;align-items:start;padding:.7rem .78rem .45rem;text-decoration:none;color:inherit}
+.lec-link:hover{text-decoration:none;color:inherit}
+a.lec-link::after{content:"";position:absolute;inset:0;z-index:1;border-radius:12px}
+a.lec-link:focus-visible{outline:none}
+.lec-card:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px var(--teal-soft)}
+.lec-link.is-disabled{cursor:default}
+.lec-body{min-width:0;display:block}
+.lec-play{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;
+  background:rgba(198,40,40,.10);color:#c62828;border:1px solid rgba(198,40,40,.22);
+  transition:transform .18s ease,background-color .18s ease;
+}
+.lec-card:hover .lec-play{transform:scale(1.06);background:rgba(198,40,40,.17)}
+html[data-theme="dark"] .lec-play{background:rgba(255,86,72,.14);color:#ff6b5e;border-color:rgba(255,86,72,.28)}
+.lec-play svg{width:17px;height:17px}
+.lec-code{display:block;font-size:.67rem;font-weight:800;letter-spacing:.09em;color:var(--teal-strong);text-transform:uppercase;line-height:1.3}
+.lec-topic{display:block;font-size:.87rem;font-weight:600;color:var(--ink);line-height:1.4;margin:.1rem 0 .42rem}
+.watch-link{
+  display:inline-flex;align-items:center;gap:5px;font-size:.71rem;font-weight:800;
+  color:#c62828;background:rgba(198,40,40,.08);border:1px solid rgba(198,40,40,.22);
+  padding:.22rem .5rem;border-radius:7px;transition:background-color .18s ease;
+}
+html[data-theme="dark"] .watch-link{color:#ff6b5e;background:rgba(255,86,72,.12);border-color:rgba(255,86,72,.26)}
+.lec-card:hover .watch-link{background:rgba(198,40,40,.16)}
+.watch-link svg{width:11px;height:11px}
+.lec-foot{
+  position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;
+  margin-top:auto;padding:.38rem .78rem .55rem;border-top:1px dashed var(--line);
+}
+.watched{display:inline-flex;align-items:center;gap:6px;font-size:.72rem;font-weight:600;color:var(--muted);cursor:pointer;user-select:none}
+.watched input,.mod-check input{
+  appearance:none;-webkit-appearance:none;width:17px;height:17px;flex:none;margin:0;padding:0;min-height:0;
+  border:1.6px solid var(--muted);border-radius:5px;background:var(--surface);cursor:pointer;position:relative;transition:all .15s ease;
+}
+.watched input:checked,.mod-check input:checked{background:var(--teal);border-color:var(--teal)}
+.watched input:checked::after,.mod-check input:checked::after{
+  content:"";position:absolute;left:5px;top:1.5px;width:5px;height:9px;
+  border:solid #fff;border-width:0 2px 2px 0;transform:rotate(42deg);
+}
+.lec-card.watched-state .lec-topic{color:var(--muted);text-decoration:line-through;text-decoration-thickness:1px}
+.badge-soon{
+  display:inline-block;font-size:.67rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;
+  padding:.17rem .46rem;border-radius:5px;background:rgba(179,132,47,.16);color:#8a6522;border:1px solid rgba(179,132,47,.3);
+}
+html[data-theme="dark"] .badge-soon{color:#d9b269}
+.note-inline{
+  display:flex;gap:.6rem;align-items:flex-start;margin-top:13px;
+  font-size:.83rem;color:var(--muted);background:var(--surface);border:1px dashed var(--line);
+  border-radius:12px;padding:.72rem .88rem;
+}
+.note-inline svg{width:16px;height:16px;color:var(--teal-strong);margin-top:2px}
+.no-results{display:none;padding:1rem;text-align:center;color:var(--muted);font-size:.88rem;border:1px dashed var(--line);border-radius:12px;margin-top:10px}
+.no-results.show{display:block}
+
+/* ============================================================
+   8. PLANNER
+   ============================================================ */
+.planner-grid{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:960px){.planner-grid{grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start}}
+.planner-grid > *,.results,.results > *{min-width:0;max-width:100%}
+.form-grid{display:grid;gap:12px}
+@media(min-width:520px){.form-grid{grid-template-columns:1fr 1fr}}
+.field{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.field label{font-size:.71rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.mod-checks{display:grid;gap:8px;margin-top:.2rem}
+@media(min-width:520px){.mod-checks{grid-template-columns:1fr 1fr}}
+.mod-check{
+  display:flex;gap:8px;align-items:flex-start;padding:.55rem .62rem;
+  border:1px solid var(--line);border-radius:10px;background:var(--surface-2);
+  font-size:.81rem;font-weight:600;color:var(--ink);cursor:pointer;line-height:1.35;
+}
+.mod-check:hover{border-color:color-mix(in srgb,var(--teal) 45%, var(--line))}
+.mod-check input{margin-top:2px}
+.results{display:grid;gap:12px}
+.kpi-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:0}
+.kpi{padding:.75rem .85rem;border-radius:12px;background:var(--surface-2);border:1px solid var(--line)}
+.kpi dt{font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:.18rem}
+.kpi dd{margin:0;font-family:var(--serif);font-weight:900;font-size:1.28rem;color:var(--ink);line-height:1.1}
+.kpi dd small{font-family:var(--sans);font-weight:700;font-size:.7rem;color:var(--muted)}
+.alert{display:flex;gap:.6rem;align-items:flex-start;padding:.75rem .85rem;border-radius:12px;font-size:.84rem;line-height:1.5}
+.alert svg{width:17px;height:17px;margin-top:2px;flex:none}
+.alert-warn{background:rgba(196,120,20,.10);border:1px solid rgba(196,120,20,.32);color:#8a5a0f}
+html[data-theme="dark"] .alert-warn{background:rgba(240,170,60,.12);border-color:rgba(240,170,60,.3);color:#f0c078}
+.alert-ok{background:var(--teal-soft);border:1px solid color-mix(in srgb,var(--teal) 34%, transparent);color:var(--teal-strong)}
+.plan-scroll{max-height:330px;overflow:auto;overflow-x:auto;border:1px solid var(--line);border-radius:12px}
+.plan-table{width:100%;border-collapse:collapse;font-size:.83rem}
+.plan-table th,.plan-table td{padding:.46rem .52rem;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+.plan-table th{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface-2);position:sticky;top:0;z-index:1}
+.plan-table tbody tr:hover{background:var(--teal-soft)}
+.plan-table .d-day{font-weight:800;color:var(--teal-strong);white-space:nowrap}
+.plan-table td:nth-child(2){color:var(--ink)}
+/* per-table column sizing — the module table and schedule table differ */
+@media(min-width:560px){
+  .plan-table.mods th:nth-child(2),.plan-table.mods td:nth-child(2){width:64px;white-space:nowrap}
+  .plan-table.mods th:nth-child(3),.plan-table.mods td:nth-child(3){width:112px;white-space:nowrap}
+  .plan-table.sched th:nth-child(1),.plan-table.sched td:nth-child(1){width:88px;white-space:nowrap}
+  .plan-table.sched th:nth-child(2),.plan-table.sched td:nth-child(2){width:34%}
+}
+.subhead{display:flex;align-items:center;gap:.5rem;font-family:var(--sans);font-size:.73rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 .55rem}
+.subhead svg{width:15px;height:15px;color:var(--teal-strong)}
+.step-list{list-style:none;padding:0;margin:0;display:grid;gap:9px;counter-reset:s}
+@media(min-width:760px){.step-list{grid-template-columns:1fr 1fr}}
+.step-list li{
+  counter-increment:s;position:relative;margin:0;padding:.72rem .8rem .72rem 2.5rem;
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:.855rem;color:var(--ink-soft);
+}
+.step-list li::before{
+  content:counter(s);position:absolute;left:.7rem;top:.7rem;width:23px;height:23px;border-radius:7px;
+  display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-strong);
+  font-family:var(--serif);font-weight:900;font-size:.8rem;border:1px solid color-mix(in srgb,var(--teal) 30%, transparent);
+}
+.step-list strong{color:var(--ink)}
+.checklist{list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.checklist li{display:grid;grid-template-columns:auto 1fr;gap:.55rem;align-items:start;margin:0;padding:.68rem .78rem;background:var(--surface);border:1px solid var(--line);border-radius:11px;font-size:.855rem}
+.checklist .tick{
+  width:21px;height:21px;border-radius:6px;display:grid;place-items:center;flex:none;
+  background:var(--teal-soft);color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 30%, transparent);
+}
+.checklist .tick svg{width:12px;height:12px}
+.tips-grid{display:grid;gap:13px}
+@media(min-width:820px){.tips-grid{grid-template-columns:1fr 1fr}}
+.disclaimer{font-size:.81rem;line-height:1.65;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;padding:.85rem .95rem}
+.disclaimer strong{color:var(--ink)}
+
+/* ============================================================
+   9. INSTRUCTOR / RESOURCES / FAQ / CTA
+   ============================================================ */
+.instructor{display:grid;gap:clamp(16px,3vw,30px);align-items:center}
+@media(min-width:840px){.instructor{grid-template-columns:auto minmax(0,1fr)}}
+.instructor-photo{
+  position:relative;justify-self:center;width:min(220px,52vw);
+  border-radius:22px;padding:10px;
+  background:linear-gradient(160deg,var(--teal-soft),color-mix(in srgb,var(--teal) 22%, transparent));
+  border:1px solid color-mix(in srgb,var(--teal) 26%, transparent);
+}
+.instructor-photo img{position:relative;z-index:1;width:100%;height:auto;filter:drop-shadow(0 12px 22px rgba(12,28,44,.24))}
+.instructor h3{font-size:1.25rem;margin-bottom:.2rem}
+.instructor .role{font-size:.85rem;font-weight:700;color:var(--teal-strong);margin:0 0 .6rem}
+.instructor p{font-size:.9rem;color:var(--muted);margin-bottom:.8rem}
+.link-row{display:flex;flex-wrap:wrap;gap:7px}
+.link-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:.4rem .72rem;border-radius:9px;
+  font-size:.79rem;font-weight:700;color:var(--ink);background:var(--surface);
+  border:1px solid var(--line);box-shadow:var(--shadow-sm);transition:all .18s ease;
+}
+.link-pill:hover{border-color:var(--teal);color:var(--teal-strong);transform:translateY(-1px);text-decoration:none}
+.link-pill svg{width:14px;height:14px;color:var(--teal-strong)}
+
+.res-card{
+  display:flex;flex-direction:column;gap:.4rem;height:100%;padding:1rem 1.05rem;text-decoration:none;
+  background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow-sm);
+  transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease;
+}
+.res-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-md);border-color:color-mix(in srgb,var(--teal) 50%, var(--line));text-decoration:none}
+.res-card .rc-icon{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--teal-soft);color:var(--teal-strong);border:1px solid color-mix(in srgb,var(--teal) 26%, transparent)}
+.res-card .rc-icon svg{width:19px;height:19px}
+.res-card .rc-name{font-family:var(--serif);font-weight:700;color:var(--ink);font-size:.96rem}
+.res-card .rc-meta{font-size:.81rem;color:var(--muted);line-height:1.45}
+.res-card .rc-go{margin-top:auto;padding-top:.45rem;font-size:.78rem;font-weight:800;color:var(--teal-strong);display:inline-flex;align-items:center;gap:5px}
+.res-card .rc-go svg{width:13px;height:13px;transition:transform .2s ease}
+.res-card:hover .rc-go svg{transform:translate(2px,-2px)}
+
+.faq{display:grid;gap:9px}
+.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:var(--shadow-sm);overflow:hidden}
+.faq summary{
+  display:flex;align-items:center;gap:10px;padding:.8rem .95rem;cursor:pointer;list-style:none;
+  font-family:var(--serif);font-weight:700;font-size:.92rem;color:var(--ink);
+}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";margin-left:auto;font-family:var(--sans);font-size:1.15rem;font-weight:700;color:var(--teal-strong);line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq summary:hover{background:var(--teal-soft)}
+.faq .faq-body{padding:0 .95rem .85rem;font-size:.87rem;color:var(--muted)}
+
+.cta-band{
+  color:#e8f2f9;border-radius:var(--radius-lg);padding:clamp(1.2rem,3vw,2rem);
+  background:linear-gradient(140deg,#081826,#0d2740 55%,#0a3c3c);
+  border:1px solid rgba(255,255,255,.14);box-shadow:var(--shadow-lg);
+  display:grid;gap:1rem;
+}
+@media(min-width:760px){.cta-band{grid-template-columns:minmax(0,1fr) auto;align-items:center}}
+.cta-band h2{color:#fff;margin-bottom:.35rem}
+.cta-band p{color:#b3cddd;font-size:.9rem;margin:0}
+.cta-band .btn-row{justify-content:flex-start}
+
+/* ============================================================
+   10. SITE FOOTER
+   ============================================================ */
+.site-footer{background:linear-gradient(160deg,var(--navy-deep),#0b2333 60%,#08302f);color:#c3d6e3;padding:clamp(30px,5vw,46px) 0 20px}
+html[data-theme="dark"] .site-footer{background:linear-gradient(160deg,#040c14,#07161f 60%,#052322)}
+.footer-grid{display:grid;gap:20px}
+@media(min-width:760px){.footer-grid{grid-template-columns:1.5fr 1fr 1fr}}
+.site-footer h3{color:#fff;font-size:.93rem;margin-bottom:.65rem}
+.site-footer a{color:#a9cbdd;text-decoration:none;font-size:.86rem}
+.site-footer a:hover{color:#fff;text-decoration:underline}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.38rem}
+.site-footer p{font-size:.86rem;color:#a9cbdd;line-height:1.6}
+.footer-bottom{
+  margin-top:22px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);
+  display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;justify-content:space-between;
+  font-size:.79rem;color:#95b2c6;
+}
+.to-top{display:inline-flex;align-items:center;gap:6px;padding:.4rem .72rem;border-radius:9px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#e6f1f8;font-size:.79rem;font-weight:700}
+.to-top:hover{background:rgba(255,255,255,.16);text-decoration:none}
+
+/* sticky mobile CTA */
+.mobile-cta{
+  position:fixed;left:0;right:0;bottom:0;z-index:90;display:flex;gap:8px;
+  padding:.6rem clamp(12px,4vw,18px) calc(.6rem + env(safe-area-inset-bottom));
+  background:color-mix(in srgb,var(--surface) 94%, transparent);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(12,28,44,.12);
+}
+.mobile-cta .btn{flex:1;padding:.72rem .6rem;font-size:.85rem}
+@media(min-width:1010px){.mobile-cta{display:none}}
+@media(max-width:1009px){body{padding-bottom:74px}}
+
+@media print{
+  .site-header,.mobile-nav,.mobile-cta,.to-top,.player-facade,.icon-btn{display:none !important}
+  body{background:#fff;color:#000;padding-bottom:0}
+  section{padding:12px 0;break-inside:avoid}
+  .hero{background:#fff;color:#000}
+  .hero h1,.hero h1 .hl{color:#000;-webkit-text-fill-color:#000}
+  .card,.panel,.acc-item,.lec-card{box-shadow:none}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation-duration:.001ms !important;transition-duration:.001ms !important}
+}
+</style>
+<style>
+/* BCS702 additions — module cards with a notes PDF, two-paper blocks, logo + about */
+.video-card{padding:12px;display:flex;flex-direction:column;gap:10px;margin:0}
+.video-card .player-frame{margin:0}
+.vcap{display:flex;align-items:center;gap:10px;padding:0 4px 4px;min-width:0;flex-wrap:wrap}
+.vtag{flex:none;font-weight:800;font-size:.72rem;letter-spacing:.06em;color:#fff;background:var(--teal-strong);border-radius:8px;padding:.32rem .5rem}
+.vcap-t{flex:1 1 auto;min-width:0;font-weight:700;color:var(--ink);font-size:.95rem;line-height:1.35}
+.vcap-links{flex:none;display:flex;align-items:center;gap:.75rem;margin-left:auto}
+.vcap-link{display:inline-flex;align-items:center;gap:.3rem;font-weight:700;font-size:.82rem;color:var(--teal-strong);text-decoration:none;white-space:nowrap}
+.vcap-link:hover{text-decoration:underline}
+.vcap-link svg{width:13px;height:13px}
+.dl-meta{display:block;margin-top:.15rem;font-size:.78rem;color:var(--muted)}
+@media print{.video-card .player-facade{display:none}}
+/* logo + about */
+.brand-logo{background:none;box-shadow:none;border-radius:11px;overflow:hidden}
+.brand-logo img{width:100%;height:100%;display:block}
+.about-grid{display:grid;gap:14px}
+@media(min-width:860px){.about-grid{grid-template-columns:1fr 1fr;align-items:start}}
+.about-logo{width:64px;height:64px;border-radius:16px;overflow:hidden;flex:none;box-shadow:var(--shadow-sm);border:1px solid var(--line)}
+.about-logo img{width:100%;height:100%;display:block}
+.about-head{display:flex;gap:12px;align-items:center;margin-bottom:.8rem}
+.about-head h3{margin:0}
+.footer-logo{width:44px;height:44px;border-radius:11px;display:block;margin-bottom:.6rem}
+@media(min-width:760px){.about-grid .course-facts{grid-template-columns:repeat(3,1fr)}}
+/* module strip: PDF + video per module */
+.mod-strip{display:grid;gap:10px;margin-top:16px}
+@media(min-width:640px){.mod-strip{grid-template-columns:repeat(5,1fr)}}
+.mod-chip{display:flex;flex-direction:column;gap:.15rem;align-items:flex-start;padding:.6rem .7rem;border:1px solid var(--line);border-radius:12px;background:var(--panel);text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.mod-chip:hover{transform:translateY(-2px);box-shadow:var(--shadow-sm)}
+.mod-chip b{font-size:.82rem;color:var(--ink)}
+.mod-chip span{font-size:.74rem;color:var(--muted)}
+/* two previous papers */
+.paper-block{margin-top:20px}
+.paper-block + .paper-block{margin-top:30px;padding-top:26px;border-top:1px solid var(--line)}
+.paper-head{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.paper-title{display:flex;align-items:center;gap:12px;min-width:0;margin:0}
+.paper-title h3{margin:0;font-family:var(--serif);font-size:1.22rem;color:var(--ink)}
+.paper-tag{flex:none;font-weight:800;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:#fff;background:var(--ink);border-radius:8px;padding:.36rem .55rem}
+.paper-jump{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:18px}
+/* download groups */
+.dl-group{margin-top:22px}
+.dl-group:first-of-type{margin-top:0}
+.dl-group > h3{font-family:var(--serif);font-size:1.05rem;color:var(--ink);margin:0 0 10px}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header" id="siteHeader">
+  <div class="wrap">
+    <nav class="nav" aria-label="Primary">
+      <a class="brand" href="#hero">
+        <span class="brand-mark brand-logo" aria-hidden="true">
+          <img src="./logo.svg" alt="" width="36" height="36" />
+        </span>
+        <span class="brand-text">
+          <span class="brand-name"><span class="bn-long">VTU Lecturer Notes</span><span class="bn-short">VTU Notes</span></span>
+          <span class="brand-sub">by Dr. Lokesh M R · BCS702 Parallel Computing</span>
+        </span>
+      </a>
+      <ul class="nav-list" id="navList">
+        <li><a href="#downloads">Downloads</a></li>
+        <li><a href="#notes">Videos</a></li>
+        <li><a href="#paper">Papers</a></li>
+        <li><a href="#prepare">Prep</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#instructor">Teacher</a></li>
+        <li><a href="#resources">Resources</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+      <div class="nav-actions">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle dark mode">
+          <svg class="moon-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.5 1.5M17.6 17.6l1.5 1.5M19.1 4.9l-1.5 1.5M6.4 17.6l-1.5 1.5"/></svg>
+        </button>
+        <a class="icon-btn yt-btn" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer" aria-label="Watch on YouTube (opens in a new tab)" title="YouTube channel" style="text-decoration:none">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+        </a>
+        <button class="icon-btn" id="menuBtn" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobileNav">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </nav>
+  </div>
+  <div class="mobile-nav" id="mobileNav" hidden>
+    <div class="wrap">
+      <ul>
+        <li><a href="#downloads">Downloads (syllabus, text book, Module 1–5 notes, papers)</a></li>
+        <li><a href="#notes">Exam Preparation Notes Videos (Module 1–5)</a></li>
+        <li><a href="#paper">Two Question Papers &amp; Answers</a></li>
+        <li><a href="#prepare">Exam Preparation Guide</a></li>
+        <li><a href="#about">About the Course &amp; Lecturer</a></li>
+        <li><a href="#instructor">Your Teacher</a></li>
+        <li><a href="#resources">Resources &amp; Community</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow"><span class="live" aria-hidden="true"></span>VTU Lecturer Notes · by Dr. Lokesh M R</span>
+        <h1 id="hero-title">Parallel Computing <span class="hl">BCS702</span></h1>
+        <p class="hero-sub"><strong>Everything you need for the exam, in one place.</strong> Five module-wise exam preparation notes PDFs, <strong>a notes video for every module</strong>, and <strong>two previous question papers</strong> with written answers — 10 of them solved on video.</p>
+
+        <ul class="badges hero-facts">
+          <li><span><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>5 module notes videos</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>10 answers solved on video</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7"/></svg>11 free PDF downloads</span></li>
+          <li><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9 7h6M9 10h6M9 7c3 0 4.5 1.3 4.5 3S12 13 9 13l5 4"/></svg>₹0 · no registration</span></li>
+        </ul>
+
+        <div class="btn-row">
+          <a class="btn btn-yt btn-lg" href="#notes">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+            Start with Module 1
+          </a>
+          <a class="btn btn-primary btn-lg" href="https://drive.google.com/file/d/1d6zmz7Ta9iYogHXd4Buxie5H9i_0pVfC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>
+            Module 1 notes PDF
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#paper">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            Solved papers
+          </a>
+        </div>
+        <p class="hero-cta-note">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+          No registration, no payment. Every video is free on YouTube.
+        </p>
+        <p class="hero-cta-note" style="margin-top:.45rem">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg>
+          VTU Lecturer Notes by Dr. Lokesh M R · VTU Scheme 2022 · BCS702 Parallel Computing
+        </p>
+      </div>
+
+      <div class="hero-player">
+        <div class="player-frame" data-video-id="Ykzbzpcyw9c" data-title="Exam preparation notes — Module 1 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play the Module 1 exam preparation notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Exam preparation notes — Module 1</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="player-caption">
+          <span>Featured: <strong>Exam preparation notes video — Module 1</strong></span>
+          <a href="https://youtu.be/Ykzbzpcyw9c" target="_blank" rel="noopener noreferrer" style="color:#7fe6dc;font-weight:700">Watch on YouTube &rarr;</a>
+        </div>
+        <nav class="hero-chips" aria-label="Jump to a module video">
+          <a href="#note-m1"><b>M1</b> Notes video</a>
+          <a href="#note-m2"><b>M2</b> Notes video</a>
+          <a href="#note-m3"><b>M3</b> Notes video</a>
+          <a href="#note-m4"><b>M4</b> Notes video</a>
+          <a href="#note-m5"><b>M5</b> Notes video</a>
+        </nav>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="downloads" aria-labelledby="downloads-title" style="padding-top:clamp(32px,4.5vw,52px)">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Start here</span>
+      <h2 id="downloads-title">11 files before you press play</h2>
+      <p>The syllabus and text book, the exam preparation notes module by module, and both previous papers with their written answers — all free on Google Drive.</p>
+    </div>
+
+    <div class="dl-group">
+      <h3>Syllabus &amp; reference</h3>
+      <div class="grid grid-2">
+        <a class="res-card" href="https://drive.google.com/file/d/1AI_cKxqg1_RzwAx7yQJJSMsx4FwiRCQ2/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6"/><path d="M9 13h7M9 17h7"/></svg></span>
+          <span class="rc-name">Syllabus — BCS702 Parallel Computing</span>
+          <span class="rc-meta">The official course syllabus<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1cqLhjc6HAWM_MwHCgBWPrHTvzPBDx0iB/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H20v4H6.5A2.5 2.5 0 0 1 4 20.5Z"/><path d="M9 6h7M9 10h7"/></svg></span>
+          <span class="rc-name">Text Book</span>
+          <span class="rc-meta">The prescribed text book for the course<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dl-group">
+      <h3>Exam preparation notes — module by module</h3>
+      <div class="grid grid-2">
+        <a class="res-card" href="https://drive.google.com/file/d/1d6zmz7Ta9iYogHXd4Buxie5H9i_0pVfC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+          <span class="rc-name">Exam Preparation Module 1 Notes</span>
+          <span class="rc-meta">Module 1 notes — use with the Module 1 video<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1b920FwrjgKn2Xu7BL9zVbKXyzCG-6Qfh/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+          <span class="rc-name">Exam Preparation Module 2 Notes</span>
+          <span class="rc-meta">Module 2 notes — use with the Module 2 video<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/12Q2oqHoV1Jj2RNnWQBiF4tW9l-GnxZEZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+          <span class="rc-name">Exam Preparation Module 3 Notes</span>
+          <span class="rc-meta">Module 3 notes — use with the Module 3 video<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/14uQdCxkIdZjmdQSbJByIS5W6GvJCAwOo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+          <span class="rc-name">Exam Preparation Module 4 Notes</span>
+          <span class="rc-meta">Module 4 notes — use with the Module 4 video<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1m73fuBAl7rZnH-YNc3fQ3QqbOkXJs3JF/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M9 8h7M9 12h7M9 16h4"/></svg></span>
+          <span class="rc-name">Exam Preparation Module 5 Notes</span>
+          <span class="rc-meta">Module 5 notes — use with the Module 5 video<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="dl-group">
+      <h3>Previous question papers &amp; answers</h3>
+      <div class="grid grid-2">
+        <a class="res-card" href="https://drive.google.com/file/d/1S7fcgJGnPddlXX3r2iWCzCtNLJHxx2gh/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="rc-name">Dec 25 – Jan 26 Question Paper</span>
+          <span class="rc-meta">Previous university paper — attempt it yourself first<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1cfA8yMHN2bXkNjz5kjbo3hT0bspB74qd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rc-name">Dec 25 – Jan 26 Answers</span>
+          <span class="rc-meta">Written answers for the paper above<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1z_1aOg-KQUb9dprRKwgNng-Dp-RnL6Tv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span>
+          <span class="rc-name">June 26 – July 26 Question Paper</span>
+          <span class="rc-meta">Previous university paper — attempt it yourself first<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+        <a class="res-card" href="https://drive.google.com/file/d/1i7BOjZJjNqpCNCo0nDS7t9Mza2rWkKkJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+          <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span>
+          <span class="rc-name">June 26 – July 26 Answers</span>
+          <span class="rc-meta">Written answers for the paper above<span class="dl-meta">PDF · Google Drive</span></span>
+          <span class="rc-go">Download <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="notes" aria-labelledby="notes-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">The videos</span>
+      <h2 id="notes-title">Exam preparation notes, module by module</h2>
+      <p>One video per module, and the matching notes PDF is linked on every card. Open the PDF, keep it beside the player, and annotate as you watch.</p>
+    </div>
+
+    <div class="grid grid-2">
+      <div class="panel video-card" id="note-m1">
+        <div class="player-frame" data-video-id="Ykzbzpcyw9c" data-title="Module 1 · Notes video (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Module 1 · Notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Module 1 · Notes video</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">M1</span>
+          <span class="vcap-t">Notes PDF + video</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://drive.google.com/file/d/1d6zmz7Ta9iYogHXd4Buxie5H9i_0pVfC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="vcap-link" href="https://youtu.be/Ykzbzpcyw9c" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="note-m2">
+        <div class="player-frame" data-video-id="hoTEUR0o8sI" data-title="Module 2 · Notes video (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Module 2 · Notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Module 2 · Notes video</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">M2</span>
+          <span class="vcap-t">Notes PDF + video</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://drive.google.com/file/d/1b920FwrjgKn2Xu7BL9zVbKXyzCG-6Qfh/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="vcap-link" href="https://youtu.be/hoTEUR0o8sI" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="note-m3">
+        <div class="player-frame" data-video-id="FIoJ1i_8WpQ" data-title="Module 3 · Notes video (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Module 3 · Notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Module 3 · Notes video</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">M3</span>
+          <span class="vcap-t">Notes PDF + video</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://drive.google.com/file/d/12Q2oqHoV1Jj2RNnWQBiF4tW9l-GnxZEZ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="vcap-link" href="https://youtu.be/FIoJ1i_8WpQ" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="note-m4">
+        <div class="player-frame" data-video-id="cD9YBzme0j4" data-title="Module 4 · Notes video (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Module 4 · Notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Module 4 · Notes video</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">M4</span>
+          <span class="vcap-t">Notes PDF + video</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://drive.google.com/file/d/14uQdCxkIdZjmdQSbJByIS5W6GvJCAwOo/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="vcap-link" href="https://youtu.be/cD9YBzme0j4" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="note-m5">
+        <div class="player-frame" data-video-id="BwF4wm8oLFU" data-title="Module 5 · Notes video (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Module 5 · Notes video">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Module 5 · Notes video</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">M5</span>
+          <span class="vcap-t">Notes PDF + video</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://drive.google.com/file/d/1m73fuBAl7rZnH-YNc3fQ3QqbOkXJs3JF/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Notes PDF <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a><a class="vcap-link" href="https://youtu.be/BwF4wm8oLFU" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="note-inline">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>Watch in order, Module 1 → Module 5. Each module has its own <strong>notes PDF</strong> — download it from the card before you press play, and write your own one-page summary afterwards.</span>
+    </div>
+
+    <nav class="mod-strip" aria-label="Jump to a module">
+      <a class="mod-chip" href="#note-m1"><b>M1</b><span>Notes PDF + video</span></a>
+      <a class="mod-chip" href="#note-m2"><b>M2</b><span>Notes PDF + video</span></a>
+      <a class="mod-chip" href="#note-m3"><b>M3</b><span>Notes PDF + video</span></a>
+      <a class="mod-chip" href="#note-m4"><b>M4</b><span>Notes PDF + video</span></a>
+      <a class="mod-chip" href="#note-m5"><b>M5</b><span>Notes PDF + video</span></a>
+    </nav>
+  </div>
+</section>
+<section id="paper" aria-labelledby="paper-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Previous papers</span>
+      <h2 id="paper-title">Two question papers — 10 answers solved on video</h2>
+      <p>Attempt each paper under timed, closed-notes conditions first. Then check the written answers, and watch the solved videos for the questions you dropped.</p>
+    </div>
+
+    <div class="paper-jump">
+<a class="btn btn-ghost" href="#p1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>Dec 25 – Jan 26</a>    <a class="btn btn-ghost" href="#p2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>June 26 – July 26</a>
+    </div>
+
+    <div class="paper-block" id="p1">
+      <div class="paper-head">
+        <h3 class="paper-title"><span class="paper-tag">Paper 1</span><span>Dec 25 – Jan 26</span></h3>
+        <div class="btn-row" style="margin:0">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1S7fcgJGnPddlXX3r2iWCzCtNLJHxx2gh/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            Question paper (PDF)
+          </a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1cfA8yMHN2bXkNjz5kjbo3hT0bspB74qd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Answers (PDF)
+          </a>
+        </div>
+      </div>
+      <div class="note-inline" style="margin-top:0">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+        <span>This paper is covered by the <a href="https://drive.google.com/file/d/1cfA8yMHN2bXkNjz5kjbo3hT0bspB74qd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">written answer PDF</a> — there are no answer videos for it. Attempt the paper first, then check your method against the answers.</span>
+      </div>
+    </div>
+
+    <div class="paper-block" id="p2">
+      <div class="paper-head">
+        <h3 class="paper-title"><span class="paper-tag">Paper 2</span><span>June 26 – July 26</span></h3>
+        <div class="btn-row" style="margin:0">
+          <a class="btn btn-primary" href="https://drive.google.com/file/d/1z_1aOg-KQUb9dprRKwgNng-Dp-RnL6Tv/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg>
+            Question paper (PDF)
+          </a>
+          <a class="btn btn-ghost" href="https://drive.google.com/file/d/1i7BOjZJjNqpCNCo0nDS7t9Mza2rWkKkJ/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+            Answers (PDF)
+          </a>
+        </div>
+      </div>
+      <div class="grid grid-2">
+      <div class="panel video-card" id="p2-q1">
+        <div class="player-frame" data-video-id="6mgQ_He021s" data-title="Jun–Jul 26 · Q1–2 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Jun–Jul 26 · Q1–2">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Jun–Jul 26 · Q1–2</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">Q1–2</span>
+          <span class="vcap-t">Answers 1 &amp; 2 solved</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://youtu.be/6mgQ_He021s" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="p2-q2">
+        <div class="player-frame" data-video-id="3pC0hxUnF-c" data-title="Jun–Jul 26 · Q3–4 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Jun–Jul 26 · Q3–4">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Jun–Jul 26 · Q3–4</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">Q3–4</span>
+          <span class="vcap-t">Answers 3 &amp; 4 solved</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://youtu.be/3pC0hxUnF-c" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="p2-q3">
+        <div class="player-frame" data-video-id="Q0dvNHuewgk" data-title="Jun–Jul 26 · Q5–6 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Jun–Jul 26 · Q5–6">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Jun–Jul 26 · Q5–6</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">Q5–6</span>
+          <span class="vcap-t">Answers 5 &amp; 6 solved</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://youtu.be/Q0dvNHuewgk" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="p2-q4">
+        <div class="player-frame" data-video-id="ZxS_gdaEUss" data-title="Jun–Jul 26 · Q7–8 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Jun–Jul 26 · Q7–8">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Jun–Jul 26 · Q7–8</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">Q7–8</span>
+          <span class="vcap-t">Answers 7 &amp; 8 solved</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://youtu.be/ZxS_gdaEUss" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      <div class="panel video-card" id="p2-q5">
+        <div class="player-frame" data-video-id="nmokL-H2vxQ" data-title="Jun–Jul 26 · Q9–10 (BCS702)">
+          <button class="player-facade" type="button" aria-label="Play Jun–Jul 26 · Q9–10">
+            <span>
+              <span class="play-big" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="#fff"><path d="M9 6.5v11l9-5.5z"/></svg>
+              </span>
+              <span class="pf-title">Jun–Jul 26 · Q9–10</span>
+              <span class="pf-sub">Click to play · loads only when you need it</span>
+            </span>
+          </button>
+        </div>
+        <div class="vcap">
+          <span class="vtag">Q9–10</span>
+          <span class="vcap-t">Answers 9 &amp; 10 solved</span>
+          <span class="vcap-links"><a class="vcap-link" href="https://youtu.be/nmokL-H2vxQ" target="_blank" rel="noopener noreferrer">YouTube <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a></span>
+        </div>
+      </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="prepare" aria-labelledby="prepare-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Exam prep</span>
+      <h2 id="prepare-title">How to actually prepare with these materials</h2>
+      <p>A four-step loop that uses every resource on this page exactly once — and then again, where it matters.</p>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+        The 4-step routine
+      </div>
+      <ol class="step-list">
+        <li><strong>Download the syllabus, the text book and the Module 1 notes.</strong> Mark the five modules in the <a href="https://drive.google.com/file/d/1AI_cKxqg1_RzwAx7yQJJSMsx4FwiRCQ2/view?usp=drive_link" target="_blank" rel="noopener noreferrer">syllabus PDF</a> so you know exactly what each module video has to cover.</li>
+        <li><strong>Open that module’s notes PDF and watch its video.</strong> Pause, annotate, and rewrite definitions, models and comparison tables in your own words — one page per module.</li>
+        <li><strong>Close everything and rewrite the page from memory.</strong> Whatever you cannot reproduce without looking is what you must revise again. Repeat for every module before moving on.</li>
+        <li><strong>Attempt both papers, then check the answers.</strong> Timed and closed-notes, starting with <a href="#p1">Dec 25 – Jan 26</a> and then <a href="#p2">June 26 – July 26</a> — then compare with the answer PDFs and watch the solved videos for what you missed.</li>
+      </ol>
+    </div>
+
+    <div class="tips-grid" style="margin-bottom:14px">
+      <div class="panel">
+        <div class="subhead">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          How to use these videos
+        </div>
+        <ul class="small" style="padding-left:1.1rem;margin-bottom:0">
+          <li>Watch in module order, M1 → M5.</li>
+          <li>Download that module’s notes PDF first — the video follows it.</li>
+          <li>After each module, close everything and write a one-page summary from memory.</li>
+          <li>Before the exam, re-watch only your weak modules at 1.5× speed.</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <div class="subhead">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          Tips that save marks
+        </div>
+        <ul class="checklist small">
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Attempt each paper before its solutions — recognition is not recall.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Write by hand at least once; architectures, models and numerical methods cost marks when skipped.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Tag every paper question by module, so your last two days go to the modules that actually carry marks.</span></li>
+          <li><span class="tick" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg></span><span>Ask doubts in the YouTube comments of that module’s video — your question helps the next student too.</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-bottom:14px">
+      <div class="subhead">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2.5"/><path d="M8 3v4M16 3v4M3 11h18"/></svg>
+        Final-week revision plan
+      </div>
+      <div class="plan-scroll" style="max-height:none">
+        <table class="plan-table">
+          <thead><tr><th scope="col">When</th><th scope="col">What to do</th></tr></thead>
+          <tbody>
+            <tr><td class="d-day">7–5 days out</td><td>One module notes video per day at 1.5× with that module’s PDF open. Re-write each module’s one-page summary afterwards.</td></tr>
+            <tr><td class="d-day">4–3 days out</td><td>Full <a href="#p2">June 26 – July 26</a> paper, timed and closed-notes. Tag every question by module and list your weak modules.</td></tr>
+            <tr><td class="d-day">2 days out</td><td>Weak modules only: video → notes PDF → rewrite. Watch the solved answers for the questions you dropped, and attempt <a href="#p1">Dec 25 – Jan 26</a> for a second pattern.</td></tr>
+            <tr><td class="d-day">1 day out</td><td>Summaries and definitions only. No new topics. Skim parallel architectures, models and terminology.</td></tr>
+            <tr><td class="d-day">Exam day</td><td>Skim your one-page summaries for 20–30 minutes. Answer the questions you know best first.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <p class="disclaimer">
+      <strong>Disclaimer:</strong> These materials are for educational use and follow the VTU BCS702 Parallel Computing syllabus. These are study suggestions only; results depend on your own effort. Always refer to the official VTU syllabus and your instructor’s guidance for the latest updates, and follow official VTU rules for eligibility, attendance, and exams.
+    </p>
+  </div>
+</section>
+<section id="about" aria-labelledby="about-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">About</span>
+      <h2 id="about-title">VTU Lecturer Notes by Dr. Lokesh M R</h2>
+      <p>Free lecturer notes and exam-prep videos for VTU students. This page covers BCS702 Parallel Computing.</p>
+    </div>
+
+    <div class="about-grid">
+      <div class="panel">
+        <div class="about-head">
+          <span class="about-logo" aria-hidden="true"><img src="./logo.svg" alt="" width="64" height="64" loading="lazy" /></span>
+          <h3>About the course</h3>
+        </div>
+        <dl class="course-facts" style="margin-bottom:.9rem">
+          <div class="fact"><dt>Course code</dt><dd>BCS702</dd></div>
+          <div class="fact"><dt>Course</dt><dd>Parallel Computing</dd></div>
+          <div class="fact"><dt>University</dt><dd>Visvesvaraya Technological University (VTU)</dd></div>
+          <div class="fact"><dt>Scheme</dt><dd>2022</dd></div>
+          <div class="fact"><dt>Modules</dt><dd>5 — M1 to M5</dd></div>
+          <div class="fact"><dt>Cost</dt><dd>Free · no registration</dd></div>
+        </dl>
+        <p class="small" style="margin-bottom:0">This page is an exam-preparation hub for the course: a notes video and a separate notes PDF for each of the five modules, two previous question papers (Dec 25 – Jan 26 and June 26 – July 26) with written answers and 10 answers solved on video — 11 free downloads in total.</p>
+      </div>
+
+      <div class="panel">
+        <div class="about-head">
+          <span class="about-logo" aria-hidden="true"><img src="./dr_lokesh_professor_new.png" alt="" width="64" height="64" loading="lazy" style="object-fit:cover;object-position:center 18%" /></span>
+          <h3>About the lecturer</h3>
+        </div>
+        <p class="small"><strong>Dr. Lokesh M R</strong> is an academician and researcher who teaches VTU courses through free video lectures and lecturer notes. The <strong>VTU Lecturer Notes</strong> series puts the syllabus, notes and solved previous papers in one place — no fees, no registration.</p>
+        <p class="small" style="margin-bottom:.7rem">Every video on this page is published on the <a href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">YouTube channel @Dr.LokeshMR</a>. Doubts and corrections are welcome in the comments or on the community channels below.</p>
+        <div class="link-row">
+          <a class="link-pill" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>YouTube</a>
+          <a class="link-pill" href="https://scholar.google.co.in/citations?user=CCfMxaMAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+          <a class="link-pill" href="https://orcid.org/0000-0003-0025-7941" target="_blank" rel="noopener noreferrer">ORCID</a>
+          <a class="link-pill" href="https://www.linkedin.com/in/lokesh-m-r-b6880b169/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+          <a class="link-pill" href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </div>
+        <p class="small" style="margin:.75rem 0 0"><a href="#instructor">More about your teacher &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="instructor" aria-labelledby="instructor-title">
+  <div class="wrap">
+    <div class="panel">
+      <div class="instructor">
+        <div class="instructor-photo">
+          <img src="./dr_lokesh_professor_new.png" alt="Dr. Lokesh M R" width="374" height="481" loading="lazy" decoding="async" />
+        </div>
+        <div>
+          <span class="kicker" style="font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--teal-strong);display:block;margin-bottom:.35rem">Your teacher</span>
+          <h3 id="instructor-title" style="font-family:var(--serif);font-size:1.35rem;color:var(--ink);margin-bottom:.15rem">Dr. Lokesh M R</h3>
+          <p class="role">Teaching Parallel Computing (BCS702) · <span class="ph">[Add institution]</span></p>
+          <p>Academician and researcher. These videos exist so that no VTU student walks into the exam without module-wise notes and a walkthrough of every module — the notes PDFs, five module videos and two previous papers, all free.</p>
+          <div class="link-row">
+            <a class="link-pill" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg>
+              YouTube
+            </a>
+            <a class="link-pill" href="https://www.linkedin.com/in/lokesh-m-r-b6880b169/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="link-pill" href="https://scholar.google.co.in/citations?user=CCfMxaMAAAAJ" target="_blank" rel="noopener noreferrer">Google Scholar</a>
+            <a class="link-pill" href="https://orcid.org/0000-0003-0025-7941" target="_blank" rel="noopener noreferrer">ORCID</a>
+            <a class="link-pill" href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">GitHub</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="resources" aria-labelledby="resources-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">Keep going</span>
+      <h2 id="resources-title">Resources &amp; community</h2>
+      <p>Updates, reminders and doubt-clearing between videos — the same channels as every other course in this series.</p>
+    </div>
+
+    <div class="grid grid-3">
+      <a class="res-card" href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">
+        <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.6 7.2a2.5 2.5 0 0 0-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4A2.5 2.5 0 0 0 2.4 7.2 26 26 0 0 0 2 12a26 26 0 0 0 .4 4.8 2.5 2.5 0 0 0 1.8 1.8C5.8 19 12 19 12 19s6.2 0 7.8-.4a2.5 2.5 0 0 0 1.8-1.8A26 26 0 0 0 22 12a26 26 0 0 0-.4-4.8ZM10 15.2V8.8L15.5 12 10 15.2Z"/></svg></span>
+        <span class="rc-name">YouTube channel</span>
+        <span class="rc-meta">@Dr.LokeshMR — every video on this page lives here</span>
+        <span class="rc-go">Subscribe <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="res-card" href="https://t.me/vtucreat" target="_blank" rel="noopener noreferrer">
+        <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M21.9 4.3 19 19.4c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.24.24-.44.44-.9.44l.33-4.6 8.4-7.6c.37-.32-.08-.5-.56-.19L7.6 13.2l-4.4-1.4c-1-.3-1-1 .2-1.4l17.2-6.6c.8-.3 1.5.2 1.3 1.5Z"/></svg></span>
+        <span class="rc-name">Telegram</span>
+        <span class="rc-meta">t.me/vtucreat — notes, updates, reminders</span>
+        <span class="rc-go">Join <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="res-card" href="https://whatsapp.com/channel/0029VbE13OS7dmeY7Rsgf12o" target="_blank" rel="noopener noreferrer">
+        <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2Zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20Zm4.5-5.8c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.6.8c-.1.2-.3.2-.5.1a6.4 6.4 0 0 1-3.2-2.8c-.1-.2 0-.4.1-.5l.5-.6c.1-.2.1-.3 0-.5l-.7-1.7c-.2-.4-.4-.4-.5-.4h-.6c-.2 0-.5.1-.7.4-.3.3-.9 1-.9 2.2 0 1.3.9 2.6 1 2.8.1.2 1.7 2.8 4.2 3.8 2 .8 2.5.7 2.9.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.4-.3Z"/></svg></span>
+        <span class="rc-name">WhatsApp Channel</span>
+        <span class="rc-meta">Instant announcements before tests</span>
+        <span class="rc-go">Follow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="res-card" href="https://www.instagram.com/lokeshmrmysore/" target="_blank" rel="noopener noreferrer">
+        <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7h.01"/></svg></span>
+        <span class="rc-name">Instagram</span>
+        <span class="rc-meta">@lokeshmrmysore — updates and highlights</span>
+        <span class="rc-go">Follow <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+      <a class="res-card" href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">
+        <span class="rc-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.1-1.47-1.1-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.88 1.52 2.32 1.08 2.88.83.09-.64.35-1.08.63-1.33-2.22-.25-4.56-1.11-4.56-4.95 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.4 9.4 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.85-2.34 4.7-4.57 4.95.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2Z"/></svg></span>
+        <span class="rc-name">GitHub</span>
+        <span class="rc-meta">github.com/lokeshmr23 — teaching material and code</span>
+        <span class="rc-go">Browse <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></span>
+      </a>
+    </div>
+
+    <div class="note-inline" style="margin-top:14px">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 8h.01M11 12h1v5h1"/></svg>
+      <span>Found an error in a video or in the notes? Comment on that video or message the WhatsApp channel — corrections go up fast, and your catch helps every batch after you.</span>
+    </div>
+  </div>
+</section>
+<section id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="kicker">FAQ</span>
+      <h2 id="faq-title">Before you start</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary>Is everything here free?</summary>
+        <div class="faq-body">Yes. All 10 videos are free on YouTube and all 11 PDFs are free on Google Drive — no registration, no payment, no course fee.</div>
+      </details>
+      <details>
+        <summary>What exactly does this series contain?</summary>
+        <div class="faq-body">A notes video and a separate exam preparation notes PDF for each of the five modules, the course syllabus, the text book, and two previous question papers (Dec 25 – Jan 26 and June 26 – July 26) with their written answers — 11 downloads and 10 videos in total.</div>
+      </details>
+      <details>
+        <summary>Which syllabus do the videos follow?</summary>
+        <div class="faq-body">VTU Scheme 2022, BCS702 Parallel Computing. The <a href="https://drive.google.com/file/d/1AI_cKxqg1_RzwAx7yQJJSMsx4FwiRCQ2/view?usp=drive_link" target="_blank" rel="noopener noreferrer">syllabus PDF</a> above is the reference — always cross-check with the official VTU syllabus for the latest revision.</div>
+      </details>
+      <details>
+        <summary>Are the notes one big PDF or module-wise?</summary>
+        <div class="faq-body">Module-wise. Each module has its own exam preparation notes PDF, and every video card on this page links to the PDF for that module — so you never have to search for the right pages.</div>
+      </details>
+      <details>
+        <summary>Why does one paper have answer videos and the other only a PDF?</summary>
+        <div class="faq-body">The June 26 – July 26 paper is solved across five videos (answers 1–10). The Dec 25 – Jan 26 paper is covered by its <a href="https://drive.google.com/file/d/1cfA8yMHN2bXkNjz5kjbo3hT0bspB74qd/view?usp=drive_link" target="_blank" rel="noopener noreferrer">written answers</a> only. Both papers and both answer sets are free.</div>
+      </details>
+      <details>
+        <summary>Should I watch the solved-answer videos first?</summary>
+        <div class="faq-body">No. Attempt each paper yourself, timed and closed-notes, and only then watch the answers you missed. Solving first is what turns a video into marks.</div>
+      </details>
+      <details>
+        <summary>Where do I ask doubts?</summary>
+        <div class="faq-body">In the comments of that module’s video on YouTube, or on the WhatsApp / Telegram channels. Questions there also help other students preparing the same module.</div>
+      </details>
+    </div>
+  </div>
+</section>
+<section id="start" aria-labelledby="start-title" style="padding-top:0">
+  <div class="wrap">
+    <div class="cta-band">
+      <div>
+        <h2 id="start-title">Module 1 is one click away</h2>
+        <p>Notes PDF downloaded, two papers ready, 10 solved answers on video. Start today and keep the exam-eve panic out of the picture.</p>
+      </div>
+      <div class="btn-row">
+        <a class="btn btn-yt btn-lg" href="#notes">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+          Watch Module 1
+        </a>
+        <a class="btn btn-ghost btn-lg" href="https://drive.google.com/file/d/1d6zmz7Ta9iYogHXd4Buxie5H9i_0pVfC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">Download Module 1 notes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <img class="footer-logo" src="./logo.svg" alt="VTU Lecturer Notes logo" width="44" height="44" />
+        <h3>VTU Lecturer Notes by Dr. Lokesh M R</h3>
+        <p>Free exam-preparation video series for VTU BCS702 Parallel Computing, Scheme 2022. Taught by Dr.&nbsp;Lokesh&nbsp;M&nbsp;R — academician and researcher, <span class="ph">[Add institution]</span>.</p>
+      </div>
+      <div>
+        <h3>Start here</h3>
+        <ul>
+          <li><a href="#downloads">All 11 downloads</a></li>
+          <li><a href="#notes">Module notes videos (M1–M5)</a></li>
+          <li><a href="#paper">Solved papers (Dec–Jan 26, Jun–Jul 26)</a></li>
+          <li><a href="#prepare">Exam preparation guide</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Elsewhere</h3>
+        <ul>
+          <li><a href="https://www.youtube.com/@Dr.LokeshMR" target="_blank" rel="noopener noreferrer">YouTube</a></li>
+          <li><a href="https://t.me/vtucreat" target="_blank" rel="noopener noreferrer">Telegram</a></li>
+          <li><a href="https://whatsapp.com/channel/0029VbE13OS7dmeY7Rsgf12o" target="_blank" rel="noopener noreferrer">WhatsApp channel</a></li>
+          <li><a href="https://www.instagram.com/lokeshmrmysore/" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="https://github.com/lokeshmr23" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>&copy; <span id="year">2026</span> VTU Lecturer Notes by Dr. Lokesh M R · BCS702 exam-prep series</span>
+      <span>Last updated: <time datetime="2026-11-10">10 November 2026</time></span>
+      <a class="to-top" href="#hero">Back to top
+        <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<div class="mobile-cta">
+  <a class="btn btn-yt" href="#notes">
+    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>
+    Module 1 video
+  </a>
+  <a class="btn btn-primary" href="https://drive.google.com/file/d/1d6zmz7Ta9iYogHXd4Buxie5H9i_0pVfC/view?usp=drive_link" target="_blank" rel="noopener noreferrer">
+    Notes PDF
+  </a>
+</div>
+<script>
+/* ============================================================================
+   BCS702 — application code.
+   Theme, header, scroll-spy and the lazy YouTube facade players are the same
+   components used by every course site in this family.
+   ========================================================================== */
+(function () {
+  "use strict";
+
+  const $  = (sel, root) => (root || document).querySelector(sel);
+  const $$ = (sel, root) => Array.prototype.slice.call((root || document).querySelectorAll(sel));
+
+  /* ---------------------------------------------------------------- THEME */
+  const root = document.documentElement;
+  const themeBtn = $("#themeToggle");
+  let savedTheme = null;
+  try { savedTheme = localStorage.getItem("lmr-theme"); } catch (e) { savedTheme = null; }
+  const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+  function applyTheme(theme) {
+    root.setAttribute("data-theme", theme);
+    const dark = theme === "dark";
+    themeBtn.setAttribute("aria-pressed", String(dark));
+    themeBtn.setAttribute("aria-label", dark ? "Switch to light mode" : "Switch to dark mode");
+  }
+  applyTheme(savedTheme || (prefersDark ? "dark" : "light"));
+  themeBtn.addEventListener("click", function () {
+    const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+    applyTheme(next);
+    try { localStorage.setItem("lmr-theme", next); } catch (e) {}
+  });
+
+  /* ------------------------------------------------------- HEADER + MOBILE */
+  const header = $("#siteHeader");
+  const onScroll = () => header.classList.toggle("scrolled", window.scrollY > 8);
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  const menuBtn = $("#menuBtn");
+  const mobileNav = $("#mobileNav");
+  menuBtn.addEventListener("click", function () {
+    const open = mobileNav.hasAttribute("hidden");
+    if (open) { mobileNav.removeAttribute("hidden"); } else { mobileNav.setAttribute("hidden", ""); }
+    menuBtn.setAttribute("aria-expanded", String(open));
+    menuBtn.setAttribute("aria-label", open ? "Close navigation menu" : "Open navigation menu");
+  });
+  $$("#mobileNav a").forEach((a) => a.addEventListener("click", function () {
+    mobileNav.setAttribute("hidden", "");
+    menuBtn.setAttribute("aria-expanded", "false");
+  }));
+
+  /* ----------------------------------------------------------- SCROLL SPY */
+  const navLinks = $$("#navList a");
+  const sectionEls = navLinks.map((a) => $(a.getAttribute("href"))).filter(Boolean);
+  if ("IntersectionObserver" in window && sectionEls.length) {
+    const spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        navLinks.forEach(function (a) {
+          a.classList.toggle("active", a.getAttribute("href") === "#" + en.target.id);
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    sectionEls.forEach((s) => spy.observe(s));
+  }
+
+  /* ------------------------------------------------------------ FOOTER YR */
+  $("#year").textContent = new Date().getFullYear();
+
+  /* -------------------------------------------------- lazy YouTube players */
+  $$(".player-frame").forEach(function (frame) {
+    const facade = frame.querySelector(".player-facade");
+    if (!facade) return;
+    facade.addEventListener("click", function () {
+      const vid = frame.getAttribute("data-video-id");
+      if (!vid) return;
+      /* YouTube blocks embeds when the page is opened straight from disk
+         (file://). In that case send the viewer to YouTube instead of
+         showing a broken player. Hosted pages embed normally. */
+      if (window.location.protocol === "file:") {
+        window.open("https://www.youtube.com/watch?v=" + vid, "_blank", "noopener,noreferrer");
+        return;
+      }
+      const iframe = document.createElement("iframe");
+      iframe.src = "https://www.youtube-nocookie.com/embed/" + vid + "?autoplay=1&rel=0";
+      iframe.title = frame.getAttribute("data-title") || "Video — BCS702 Parallel Computing";
+      iframe.setAttribute("allow", "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share");
+      iframe.setAttribute("allowfullscreen", "");
+      iframe.setAttribute("loading", "lazy");
+      iframe.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      frame.innerHTML = "";
+      frame.appendChild(iframe);
+    });});
+})();
+</script>
+</body>
+</html>
